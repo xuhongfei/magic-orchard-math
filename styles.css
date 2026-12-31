@@ -1,0 +1,1898 @@
+/* =========================================================
+   魔法果园算数屋 · Warm Tactile Picture-Book Stylesheet
+   面向 4-6 岁幼儿园小朋友的温暖手绘绘本风设计
+   ========================================================= */
+
+:root {
+  --font-display: 'ZCOOL KuaiLe', 'Fredoka', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'YouYuan', sans-serif;
+  --font-num: 'Fredoka', 'ZCOOL KuaiLe', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'PingFang SC', 'Hiragino Maru Gothic ProN', 'Microsoft YaHei', sans-serif;
+
+  /* 温暖低蓝光绘本调色板 */
+  --cream: #FFFDF6;
+  --cream-warm: #FFF6E0;
+  --wood: #A86B43;
+  --wood-dark: #7A4829;
+  --wood-light: #DFB189;
+  --ink: #4A2E1B;
+  --ink-soft: #7B5943;
+
+  --berry: #FF5C77;
+  --berry-deep: #D93855;
+  --sun: #FFD147;
+  --sun-deep: #D99B00;
+  --leaf: #59C86B;
+  --leaf-deep: #379E49;
+  --sky: #4DA6FF;
+  --sky-deep: #257CE0;
+  --grape: #9D6BFF;
+  --grape-deep: #7542DB;
+  --peach: #FF914D;
+  --peach-deep: #D66722;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 30px rgba(102, 62, 30, 0.14);
+  --shadow-card: 0 10px 0 rgba(122, 72, 41, 0.18), 0 16px 32px rgba(102, 62, 30, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #BCE7FF 0%, #E7F7FF 46%, #FFF8E3 100%);
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 4px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================= 绘本动态背景 ================= */
+.storybook-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 笑眯眯小太阳 */
+.sky-sun {
+  position: absolute;
+  top: 78px;
+  right: 3.5%;
+  width: 82px;
+  height: 82px;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -13px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 214, 77, 0.65) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  animation: spinSlow 28s linear infinite;
+}
+
+.sun-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #FFF3A1 0%, #FFD447 62%, #FFB703 100%);
+  box-shadow: 0 0 36px rgba(255, 209, 71, 0.65);
+}
+
+.sun-eye {
+  position: absolute;
+  top: 32px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #7A4829;
+}
+.sun-eye.left { left: 25px; }
+.sun-eye.right { right: 25px; }
+
+.sun-smile {
+  position: absolute;
+  left: 50%;
+  top: 41px;
+  width: 20px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-bottom: 3.5px solid #7A4829;
+  border-radius: 0 0 18px 18px;
+}
+
+/* 漂浮云朵 */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  filter: drop-shadow(0 6px 10px rgba(105, 165, 210, 0.14));
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  top: 52px;
+  left: 6%;
+  width: 118px;
+  height: 38px;
+  animation: floatCloud 22s ease-in-out infinite alternate;
+}
+.cloud-1::before { width: 52px; height: 52px; top: -24px; left: 16px; }
+.cloud-1::after { width: 42px; height: 42px; top: -16px; right: 18px; }
+
+.cloud-2 {
+  top: 108px;
+  left: 44%;
+  width: 96px;
+  height: 32px;
+  opacity: 0.85;
+  animation: floatCloud 26s ease-in-out infinite alternate-reverse;
+}
+.cloud-2::before { width: 42px; height: 42px; top: -20px; left: 14px; }
+.cloud-2::after { width: 34px; height: 34px; top: -14px; right: 14px; }
+
+.cloud-3 {
+  top: 145px;
+  right: 14%;
+  width: 84px;
+  height: 28px;
+  opacity: 0.75;
+  animation: floatCloud 20s ease-in-out infinite alternate;
+}
+.cloud-3::before { width: 36px; height: 36px; top: -16px; left: 14px; }
+.cloud-3::after { width: 30px; height: 30px; top: -12px; right: 12px; }
+
+/* 远近山丘与草地小花 */
+.hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+}
+
+.hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  width: 72vw;
+  height: 210px;
+  bottom: -40px;
+  left: -10vw;
+  background: linear-gradient(180deg, #A9E887 0%, #86D96B 100%);
+}
+
+.hill-mid {
+  width: 78vw;
+  height: 195px;
+  bottom: -55px;
+  right: -12vw;
+  background: linear-gradient(180deg, #8EE07B 0%, #65C85E 100%);
+}
+
+.hill-front {
+  width: 120vw;
+  height: 125px;
+  bottom: -42px;
+  left: -10vw;
+  background: linear-gradient(180deg, #74D86A 0%, #4FB852 100%);
+}
+
+.meadow-flowers {
+  position: absolute;
+  inset: 0;
+}
+
+.flower {
+  position: absolute;
+  bottom: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFE066;
+  box-shadow:
+    0 -9px 0 #FFF,
+    0 9px 0 #FFF,
+    -9px 0 0 #FFF,
+    9px 0 0 #FFF;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+.flower.f1 { left: 8%; bottom: 26px; }
+.flower.f2 { left: 22%; bottom: 16px; transform: scale(0.85); box-shadow: 0 -9px 0 #FFB3C6, 0 9px 0 #FFB3C6, -9px 0 0 #FFB3C6, 9px 0 0 #FFB3C6; }
+.flower.f3 { left: 52%; bottom: 14px; transform: scale(0.8); }
+.flower.f4 { right: 20%; bottom: 28px; box-shadow: 0 -9px 0 #FFD6A5, 0 9px 0 #FFD6A5, -9px 0 0 #FFD6A5, 9px 0 0 #FFD6A5; }
+.flower.f5 { right: 8%; bottom: 18px; transform: scale(0.9); }
+
+/* 彩带画布 */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* ================= 主布局外壳 ================= */
+.app-shell {
+  position: relative;
+  z-index: 10;
+  max-width: 1040px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= 顶部状态栏 ================= */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 3D 玩具图标按钮 */
+.toy-icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 3px solid var(--wood-light);
+  color: var(--wood-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 5px 0 #C5956B, 0 8px 16px rgba(102, 62, 30, 0.16);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.toy-icon-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #C5956B, 0 3px 6px rgba(102, 62, 30, 0.14);
+}
+
+.btn-back {
+  background: #FFF0D4;
+  border-color: #F2B56B;
+  box-shadow: 0 5px 0 #CF8A3E, 0 8px 16px rgba(102, 62, 30, 0.16);
+}
+
+.btn-sound.muted {
+  background: #EFE9E1;
+  opacity: 0.78;
+}
+
+/* 星星收集罐 */
+.star-jar-btn {
+  height: 50px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FFF7C7 0%, #FFE066 100%);
+  border: 3px solid #E5A910;
+  box-shadow: 0 5px 0 #C68B00, 0 8px 16px rgba(145, 96, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.star-jar-btn:hover {
+  transform: translateY(-2px);
+}
+.star-jar-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #C68B00;
+}
+
+.star-jar-btn.pop {
+  animation: rubberPop 0.55s ease;
+}
+
+.star-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.star-count {
+  font-family: var(--font-num);
+  font-size: 24px;
+  font-weight: 700;
+  color: #704100;
+  min-width: 20px;
+  text-align: center;
+}
+
+.star-badge-hint {
+  font-family: var(--font-display);
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #8C4E00;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* 难度药丸 */
+.difficulty-pill {
+  display: inline-flex;
+  background: rgba(255, 253, 246, 0.92);
+  border: 3px solid var(--wood-light);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  box-shadow: 0 4px 0 #C5956B;
+}
+
+.diff-btn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink-soft);
+  transition: all 0.18s ease;
+}
+
+.diff-btn.active {
+  background: linear-gradient(180deg, #FF9E57 0%, #FF7833 100%);
+  color: #FFF;
+  box-shadow: 0 2px 6px rgba(214, 103, 34, 0.35);
+}
+
+/* 十格盘切换按钮 */
+.toy-pill-btn {
+  height: 50px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  border: 3px solid #96C8FF;
+  color: #1F5FA8;
+  font-family: var(--font-display);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 0 #6AA7EB, 0 8px 16px rgba(37, 124, 224, 0.15);
+  transition: all 0.14s ease;
+}
+
+.toy-pill-btn.active {
+  background: linear-gradient(180deg, #62B4FF 0%, #3A92F5 100%);
+  border-color: #257CE0;
+  color: #FFF;
+  box-shadow: 0 5px 0 #1C62B5;
+}
+
+.toy-pill-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #6AA7EB;
+}
+
+.grid-mini-icon {
+  display: grid;
+  grid-template-columns: repeat(5, 5px);
+  gap: 2px;
+}
+
+.grid-mini-icon i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* ================= 视图切换 ================= */
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeUp 0.32s ease;
+}
+
+/* ================= 1. 首页样式 ================= */
+.view-home {
+  gap: 22px;
+  padding: 6px 0 16px;
+}
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.home-buddy-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.home-buddy-art {
+  width: 158px;
+  height: 168px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-buddy-wrap:hover .home-buddy-art {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.home-buddy-wrap:active .home-buddy-art {
+  transform: scale(0.95);
+}
+
+/* 对话气泡 */
+.speech-bubble {
+  position: relative;
+  background: #FFFDF8;
+  border: 3px solid var(--wood-light);
+  border-radius: 22px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(102, 62, 30, 0.12);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 16px;
+  height: 16px;
+  background: #FFFDF8;
+  border-right: 3px solid var(--wood-light);
+  border-bottom: 3px solid var(--wood-light);
+}
+
+.home-bubble {
+  margin-bottom: 6px;
+  max-width: 240px;
+}
+
+/* 木质标题牌 */
+.title-signboard {
+  position: relative;
+  background: linear-gradient(180deg, #FFF7E2 0%, #FFE7B8 100%);
+  border: 5px solid var(--wood);
+  border-radius: 30px;
+  padding: 22px 34px 20px;
+  box-shadow: 0 9px 0 var(--wood-dark), 0 18px 34px rgba(96, 52, 22, 0.22);
+  text-align: center;
+}
+
+.sign-nails {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sign-nails span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFE7B8, #8E5631);
+  border: 2px solid var(--wood-dark);
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  color: #8C3B1A;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 0 #FFFDF6;
+}
+
+.game-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+/* 四大模式大卡片 */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mode-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  border: 4px solid rgba(255, 255, 255, 0.78);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+  overflow: hidden;
+}
+
+.mode-card::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mode-card:hover {
+  transform: translateY(-5px) scale(1.015);
+}
+
+.mode-card:active {
+  transform: translateY(5px) scale(0.985);
+}
+
+.mode-add {
+  background: linear-gradient(135deg, #FF7B8E 0%, #FF5470 100%);
+  color: #FFF;
+  box-shadow: 0 9px 0 #CC324E, 0 16px 26px rgba(204, 50, 78, 0.26);
+}
+.mode-add:active { box-shadow: 0 2px 0 #CC324E; }
+
+.mode-sub {
+  background: linear-gradient(135deg, #63B3FF 0%, #378DF2 100%);
+  color: #FFF;
+  box-shadow: 0 9px 0 #1E66BD, 0 16px 26px rgba(30, 102, 189, 0.26);
+}
+.mode-sub:active { box-shadow: 0 2px 0 #1E66BD; }
+
+.mode-mix {
+  background: linear-gradient(135deg, #FFBE47 0%, #FF9329 100%);
+  color: #FFF;
+  box-shadow: 0 9px 0 #C96A10, 0 16px 26px rgba(201, 106, 16, 0.26);
+}
+.mode-mix:active { box-shadow: 0 2px 0 #C96A10; }
+
+.mode-explore {
+  background: linear-gradient(135deg, #6CD97A 0%, #44BA57 100%);
+  color: #FFF;
+  box-shadow: 0 9px 0 #2B8D3C, 0 16px 26px rgba(43, 141, 60, 0.26);
+}
+.mode-explore:active { box-shadow: 0 2px 0 #2B8D3C; }
+
+.mode-visual {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-fruit-preview {
+  width: 68px;
+  height: 68px;
+}
+
+.mode-symbol {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border-radius: 14px;
+  background: #FFFDF6;
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+}
+.mode-symbol.plus { color: #E03A58; }
+.mode-symbol.minus { color: #2478DB; }
+.mode-symbol.mix { color: #E07814; }
+.mode-symbol.explore { color: #2E9440; font-size: 15px; }
+
+.mode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1;
+}
+
+.mode-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.mode-desc {
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.94;
+}
+
+/* ================= 2. 闯关游戏页 ================= */
+.view-play {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+/* 本轮5星小进度 */
+.round-progress {
+  display: flex;
+  justify-content: center;
+}
+
+.progress-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 253, 246, 0.85);
+  border: 2.5px solid var(--wood-light);
+  border-radius: var(--radius-pill);
+  padding: 6px 16px;
+}
+
+.prog-star {
+  font-size: 20px;
+  opacity: 0.28;
+  filter: grayscale(1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+.prog-star.earned {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.18);
+}
+
+/* 绘本木框故事舞台 */
+.story-stage {
+  background: var(--cream);
+  border: 5px solid var(--wood);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 9px 0 var(--wood-dark), 0 18px 34px rgba(96, 52, 22, 0.18);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: center;
+  min-height: 295px;
+  position: relative;
+}
+
+/* 左侧小动物伙伴角落 */
+.buddy-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-right: 3px dashed #EBD5BA;
+  padding-right: 16px;
+}
+
+.play-bubble {
+  font-size: 16px;
+  padding: 9px 13px;
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-buddy-art {
+  width: 132px;
+  height: 140px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.play-buddy-art:active {
+  transform: scale(0.94);
+}
+
+.helper-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.helper-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-listen {
+  background: #FFF2CC;
+  color: #8A5400;
+  border: 2.5px solid #F2C14E;
+  box-shadow: 0 4px 0 #D49C1C;
+}
+
+.btn-count {
+  background: #E4F5FF;
+  color: #165B9E;
+  border: 2.5px solid #7BC0FF;
+  box-shadow: 0 4px 0 #4B95DB;
+}
+
+.btn-count.pulse-hint {
+  animation: gentlePulse 1s ease-in-out infinite;
+  background: #FFF0A6;
+  border-color: #FFA928;
+  color: #8C4700;
+}
+
+.helper-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* 右侧水果互动舞台 */
+.fruit-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 255px;
+  position: relative;
+}
+
+.arena-hint {
+  font-size: 14px;
+  font-weight: 600;
+  color: #A07B5E;
+  margin-bottom: 10px;
+  background: #FFF6E5;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.fruit-stage-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* 加法分组软垫篮子 */
+.fruit-basket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 26px;
+  min-width: 130px;
+  max-width: 310px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fruit-basket.group-a {
+  background: #EBF5FF;
+  border: 3.5px solid #7EC0FF;
+}
+
+.fruit-basket.group-b {
+  background: #FFEBF1;
+  border: 3.5px solid #FF8EAA;
+}
+
+.fruit-basket.group-sub {
+  background: #FFF6E3;
+  border: 3.5px solid #FFBE6B;
+  max-width: 540px;
+}
+
+/* 加法：待摘果树枝/绿叶区 */
+.fruit-tree-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 28px;
+  min-width: 130px;
+  max-width: 280px;
+  background: linear-gradient(180deg, #E8FAD9 0%, #D4F3BF 100%);
+  border: 3.5px dashed #69C76B;
+  position: relative;
+}
+
+.fruit-tree-cloud::before {
+  content: '🌿 点我摘进篮子';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #59C86B;
+  color: #FFF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px rgba(55, 158, 73, 0.28);
+}
+
+.fruit-basket.group-a.has-picked {
+  max-width: 480px;
+}
+
+/* 刚摘进来的果子柔和粉环，保持“原来+新增”颜色对照 */
+.fruit-item.from-b {
+  background: radial-gradient(circle, rgba(255, 142, 170, 0.34) 0%, transparent 72%);
+  border-radius: 20px;
+}
+
+/* 待操作水果轻柔摇晃，吸引小朋友去点 */
+.fruit-item.action-ready {
+  animation: inviteWiggle 1.6s ease-in-out infinite;
+}
+
+/* 不识字也能秒懂的跳动小手指引导 */
+.tap-finger-guide {
+  position: absolute;
+  bottom: -14px;
+  right: -10px;
+  font-size: 28px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+  animation: fingerTap 0.9s ease-in-out infinite;
+}
+
+/* 动手阶段：图形化任务进度横幅 */
+.action-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 680px;
+  width: 100%;
+  min-height: 86px;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #FFF9DB 0%, #FFEFA8 100%);
+  border: 4px solid #F2B538;
+  box-shadow: 0 7px 0 #CC8E14, 0 14px 24px rgba(175, 118, 0, 0.2);
+  animation: fadeUp 0.28s ease;
+}
+
+.action-banner-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: #8A4B00;
+}
+
+.action-slots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-slot {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2.5px dashed #E0A42B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.action-slot .fruit-svg {
+  opacity: 0.24;
+  filter: grayscale(0.8);
+}
+
+.action-slot.done {
+  background: #FFF;
+  border: 2.5px solid #59C86B;
+  transform: scale(1.1);
+  box-shadow: 0 3px 8px rgba(55, 158, 73, 0.25);
+}
+
+.action-slot.done .fruit-svg {
+  opacity: 1;
+  filter: none;
+}
+
+/* 答题积木出现动效 */
+.answer-tray.reveal-pop .ans-btn {
+  animation: fruitPopIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.answer-tray.reveal-pop .ans-btn:nth-child(2) { animation-delay: 60ms; }
+.answer-tray.reveal-pop .ans-btn:nth-child(3) { animation-delay: 120ms; }
+.answer-tray.reveal-pop .ans-btn:nth-child(4) { animation-delay: 180ms; }
+
+.fruit-basket.highlight-group {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 6px rgba(255, 209, 71, 0.55);
+}
+
+.basket-plus-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFD859 0%, #FFB703 100%);
+  color: #7A4100;
+  font-family: var(--font-num);
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #CC8A00;
+  flex-shrink: 0;
+}
+
+/* 单个可点数水果按钮 */
+.fruit-item {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+  animation: fruitPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.fruit-item:hover:not(.eaten) {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.fruit-item:active:not(.eaten) {
+  transform: scale(0.92);
+}
+
+.fruit-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 4px rgba(100, 55, 30, 0.12));
+}
+
+/* 已点击数过的水果状态 */
+.fruit-item.counted {
+  background: radial-gradient(circle, rgba(255, 224, 102, 0.55) 0%, transparent 72%);
+  transform: scale(1.06);
+}
+
+.fruit-item.bounce-now {
+  animation: rubberPop 0.48s ease !important;
+}
+
+/* 点数气泡编号 */
+.count-badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF6B6B 0%, #E0314B 100%);
+  border: 2.5px solid #FFF;
+  color: #FFF;
+  font-family: var(--font-num);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(224, 49, 75, 0.36);
+  animation: badgePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 4;
+}
+
+/* 减法：被小动物吃掉的水果 */
+.fruit-item.eaten {
+  cursor: default;
+  border: 2.5px dashed #D8BBA0;
+  background: rgba(235, 218, 198, 0.32);
+}
+
+.fruit-item.eaten .fruit-svg {
+  opacity: 0.24;
+  filter: grayscale(0.85);
+  transform: scale(0.82);
+}
+
+.fruit-item.eaten::after {
+  content: '咬';
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: #B88B6A;
+  background: rgba(255, 253, 246, 0.9);
+  padding: 1px 5px;
+  border-radius: 8px;
+}
+
+.fruit-item.eating-anim {
+  animation: munchAway 0.55s ease forwards !important;
+}
+
+/* ================= 蒙氏十格盘 (Ten-Frame) ================= */
+.ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: linear-gradient(180deg, #E8C094 0%, #D4A16E 100%);
+  border: 4px solid var(--wood);
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: inset 0 3px 6px rgba(102, 56, 22, 0.16), 0 6px 0 var(--wood-dark);
+  width: min(100%, 460px);
+}
+
+.ten-cell {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #FFFDF6;
+  border: 2.5px solid #DFB990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4px;
+}
+
+.ten-cell.cell-a {
+  background: #EAF5FF;
+  border-color: #8BC5FF;
+}
+
+.ten-cell.cell-b {
+  background: #FFECF2;
+  border-color: #FF9BB4;
+}
+
+.ten-cell .fruit-item {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= 彩色联动算式积木条 ================= */
+.equation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 253, 246, 0.94);
+  border: 4px solid var(--wood-light);
+  border-radius: var(--radius-lg);
+  padding: 10px 22px;
+  box-shadow: 0 6px 0 #C5956B, 0 12px 24px rgba(102, 62, 30, 0.14);
+  align-self: center;
+}
+
+.eq-block {
+  min-width: 62px;
+  height: 62px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eq-num-a {
+  background: #E2F2FF;
+  color: #1F70C7;
+  border: 3px solid #75BCFF;
+  box-shadow: 0 4px 0 #55A0E8;
+}
+
+.eq-num-b {
+  background: #FFE5EE;
+  color: #D43358;
+  border: 3px solid #FF8BA8;
+  box-shadow: 0 4px 0 #DE6684;
+}
+
+.eq-num-a:active,
+.eq-num-b:active {
+  transform: translateY(3px);
+}
+
+.eq-op {
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--wood-dark);
+}
+
+.eq-answer {
+  background: #FFF6CC;
+  color: #C77C00;
+  border: 3.5px dashed #F2B538;
+  min-width: 70px;
+}
+
+.eq-answer.solved {
+  background: linear-gradient(180deg, #74E07F 0%, #44BA57 100%);
+  color: #FFF;
+  border: 3.5px solid #2B8D3C;
+  box-shadow: 0 4px 0 #267B35;
+  animation: rubberPop 0.52s ease;
+}
+
+/* ================= 底部大号 3D 答题积木 ================= */
+.answer-tray {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ans-btn {
+  position: relative;
+  min-height: 92px;
+  border-radius: 26px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.25s ease;
+}
+
+.ans-btn:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.ans-btn:active:not(:disabled) {
+  transform: translateY(5px) scale(0.97);
+}
+
+.ans-btn.color-0 {
+  background: linear-gradient(180deg, #FF7E8C 0%, #FF526B 100%);
+  box-shadow: 0 8px 0 #C92F49, 0 14px 22px rgba(201, 47, 73, 0.25);
+}
+.ans-btn.color-1 {
+  background: linear-gradient(180deg, #62B8FF 0%, #378FF2 100%);
+  box-shadow: 0 8px 0 #1F68BF, 0 14px 22px rgba(31, 104, 191, 0.25);
+}
+.ans-btn.color-2 {
+  background: linear-gradient(180deg, #FFCA4B 0%, #F59D1A 100%);
+  box-shadow: 0 8px 0 #C47408, 0 14px 22px rgba(196, 116, 8, 0.25);
+}
+.ans-btn.color-3 {
+  background: linear-gradient(180deg, #74DC7E 0%, #44BA57 100%);
+  box-shadow: 0 8px 0 #2A8C3B, 0 14px 22px rgba(42, 140, 59, 0.25);
+}
+
+.ans-num {
+  font-family: var(--font-num);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+/* 防挫败小圆点提示（答错后温柔出现） */
+.ans-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 72px;
+  min-height: 10px;
+}
+
+.ans-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.ans-btn.wrong-tried {
+  opacity: 0.42;
+  filter: grayscale(0.45);
+  transform: scale(0.95);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  animation: gentleShake 0.42s ease;
+}
+
+.ans-btn.correct-win {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px #FFE066, 0 8px 0 #2A8C3B;
+  animation: rubberPop 0.55s ease;
+}
+
+/* ================= 3. 自由数数乐园 ================= */
+.explore-stage {
+  background: var(--cream);
+  border: 5px solid var(--wood);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 9px 0 var(--wood-dark), 0 18px 34px rgba(96, 52, 22, 0.2);
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.explore-buddy-mini {
+  width: 82px;
+  height: 86px;
+  flex-shrink: 0;
+}
+
+.explore-speech {
+  background: #FFF6E0;
+  border: 3px solid var(--wood-light);
+  border-radius: 22px;
+  padding: 12px 20px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.explore-main {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  gap: 18px;
+  align-items: center;
+}
+
+.explore-ctrl-btn {
+  height: 124px;
+  border-radius: 28px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.explore-ctrl-btn span {
+  font-family: var(--font-num);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.explore-ctrl-btn small {
+  font-family: var(--font-display);
+  font-size: 17px;
+  margin-top: 6px;
+}
+
+.ctrl-minus {
+  background: linear-gradient(180deg, #62B8FF 0%, #378FF2 100%);
+  box-shadow: 0 8px 0 #1F68BF;
+}
+
+.ctrl-plus {
+  background: linear-gradient(180deg, #FF7E8C 0%, #FF526B 100%);
+  box-shadow: 0 8px 0 #C92F49;
+}
+
+.explore-ctrl-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.explore-ctrl-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.explore-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.explore-big-num-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.explore-big-num {
+  font-family: var(--font-num);
+  font-size: 64px;
+  font-weight: 700;
+  color: #E04B2D;
+  line-height: 1;
+  text-shadow: 0 4px 0 #FFE0B2;
+}
+
+.explore-unit {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+
+.fruit-picker {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 3px dashed #ECD7BE;
+}
+
+.fruit-pick-btn {
+  width: 62px;
+  height: 62px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #FFF8EA;
+  border: 3px solid #EBD3B3;
+  box-shadow: 0 4px 0 #D2B18C;
+  transition: transform 0.14s ease;
+}
+
+.fruit-pick-btn.active {
+  background: #FFE8A3;
+  border-color: #F2A91D;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 6px 0 #C9820B;
+}
+
+/* ================= 弹窗（伙伴屋 & 解锁） ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(65, 38, 18, 0.45);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--cream);
+  border: 5px solid var(--wood);
+  border-radius: 32px;
+  box-shadow: 0 10px 0 var(--wood-dark), 0 24px 48px rgba(55, 28, 10, 0.32);
+  padding: 24px 26px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 88dvh;
+  overflow-y: auto;
+  animation: popModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFE5E5;
+  color: #C93A4E;
+  font-size: 20px;
+  font-weight: 700;
+  border: 3px solid #FFB3BE;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #8C3B1A;
+  text-align: center;
+}
+
+.modal-sub {
+  margin: 6px 0 16px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.section-label {
+  margin: 14px 0 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.collection-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.buddies-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stickers-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.collect-item {
+  border-radius: 22px;
+  padding: 12px 10px;
+  background: #FFF7E8;
+  border: 3px solid #EAD2B5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: transform 0.14s ease;
+}
+
+.collect-item.unlocked {
+  cursor: pointer;
+}
+
+.collect-item.unlocked:hover {
+  transform: translateY(-3px);
+}
+
+.collect-item.selected {
+  background: #FFF0B3;
+  border-color: #F2A516;
+  box-shadow: 0 0 0 4px rgba(255, 209, 71, 0.45);
+}
+
+.collect-item.locked {
+  opacity: 0.6;
+  background: #F4EFE8;
+}
+
+.collect-item.locked .collect-art {
+  filter: grayscale(1) brightness(0.85);
+}
+
+.collect-art {
+  width: 78px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+}
+
+.collect-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.collect-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #B36F24;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+}
+
+/* 解锁惊喜弹窗 */
+.unlock-card {
+  max-width: 420px;
+  text-align: center;
+  overflow: hidden;
+  padding: 30px 24px 26px;
+}
+
+.unlock-badge {
+  width: 140px;
+  height: 148px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 86px;
+  animation: rubberPop 0.65s ease;
+}
+
+.unlock-title {
+  margin: 4px 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: #D94E28;
+}
+
+.unlock-desc {
+  margin: 6px 0 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.toy-cta-btn {
+  height: 56px;
+  padding: 0 34px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #74DC7E 0%, #44BA57 100%);
+  border: 3px solid #FFF;
+  color: #FFF;
+  font-family: var(--font-display);
+  font-size: 22px;
+  box-shadow: 0 6px 0 #2A8C3B, 0 12px 20px rgba(42, 140, 59, 0.25);
+}
+
+.toy-cta-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #2A8C3B;
+}
+
+/* ================= 小动物 SVG 动画 ================= */
+.buddy-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.buddy-svg.mood-idle .buddy-head {
+  transform-origin: 80px 95px;
+  animation: buddyBreathe 3.2s ease-in-out infinite;
+}
+
+.buddy-svg.mood-happy {
+  animation: buddyJump 0.65s ease-in-out infinite;
+}
+
+.buddy-svg.mood-eating .buddy-head {
+  transform-origin: 80px 95px;
+  animation: buddyChew 0.36s ease-in-out infinite;
+}
+
+.buddy-svg.mood-thinking .buddy-head {
+  transform-origin: 80px 95px;
+  transform: rotate(-8deg);
+  transition: transform 0.3s ease;
+}
+
+.buddy-eyes {
+  transform-origin: 80px 76px;
+  animation: buddyBlink 4.2s infinite;
+}
+
+/* ================= 关键帧动画 ================= */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatCloud {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(26px); }
+}
+
+@keyframes sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popModal {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fruitPopIn {
+  0% { opacity: 0; transform: scale(0.25) translateY(-28px); }
+  70% { opacity: 1; transform: scale(1.12) translateY(3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rubberPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18, 0.86); }
+  55% { transform: scale(0.92, 1.12); }
+  78% { transform: scale(1.05, 0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes munchAway {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  40% { transform: scale(1.2) rotate(-14deg); opacity: 0.95; }
+  75% { transform: scale(0.65) rotate(10deg); opacity: 0.45; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-8px) rotate(-2deg); }
+  50% { transform: translateX(8px) rotate(2deg); }
+  75% { transform: translateX(-5px); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes buddyBreathe {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(1.5deg); }
+}
+
+@keyframes buddyJump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-14px) scale(1.05); }
+}
+
+@keyframes buddyChew {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.06, 0.93); }
+}
+
+@keyframes buddyBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes inviteWiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-5deg); }
+  75% { transform: translateY(-2px) rotate(5deg); }
+}
+
+@keyframes fingerTap {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5px, -7px) scale(0.92); }
+}
+
+/* ================= 响应式适配 (平板 & 手机) ================= */
+@media (max-width: 820px) {
+  .story-stage {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .buddy-corner {
+    border-right: none;
+    border-bottom: 3px dashed #EBD5BA;
+    padding-right: 0;
+    padding-bottom: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .play-buddy-art {
+    width: 88px;
+    height: 94px;
+  }
+
+  .play-bubble {
+    flex: 1;
+    min-width: 170px;
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .play-bubble::after {
+    display: none;
+  }
+
+  .helper-actions {
+    width: auto;
+  }
+
+  .fruit-item {
+    width: 62px;
+    height: 62px;
+  }
+
+  .explore-main {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-ctrl-btn {
+    height: 70px;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .explore-ctrl-btn span {
+    font-size: 40px;
+  }
+
+  .buddies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .app-shell {
+    padding: 10px 12px 16px;
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mode-card {
+    padding: 16px 18px;
+  }
+
+  .answer-tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ans-btn {
+    min-height: 76px;
+  }
+
+  .ans-num {
+    font-size: 38px;
+  }
+
+  .eq-block {
+    min-width: 48px;
+    height: 50px;
+    font-size: 28px;
+  }
+
+  .eq-op {
+    font-size: 28px;
+  }
+
+  .star-badge-hint,
+  .diff-text {
+    display: none;
+  }
+
+  .sky-sun {
+    width: 66px;
+    height: 66px;
+    top: 14px;
+    right: 12px;
+  }
+}

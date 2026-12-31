@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>魔法果园算数屋 · 幼儿园10以内加减法</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 28 Q52 14 58 10' stroke='%237A4B2A' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M52 24 Q68 10 78 20 Q68 32 52 24 Z' fill='%235CCB5F'/%3E%3Cpath d='M50 30 C36 22, 16 32, 18 56 C20 78, 36 88, 50 84 C64 88, 80 78, 82 56 C84 32, 64 22, 50 30 Z' fill='%23FF4B4B'/%3E%3Ccircle cx='40' cy='56' r='3.5' fill='%234A1A1A'/%3E%3Ccircle cx='60' cy='56' r='3.5' fill='%234A1A1A'/%3E%3Cpath d='M45 62 Q50 68 55 62' stroke='%234A1A1A' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 全局共享 SVG 渐变定义（避免多实例重复 ID 或 display:none 失效） -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs>
+      <radialGradient id="appleGrad" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#FF8A80"/>
+        <stop offset="55%" stop-color="#FF4B4B"/>
+        <stop offset="100%" stop-color="#D92638"/>
+      </radialGradient>
+      <radialGradient id="berryGrad" cx="38%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#FF85A1"/>
+        <stop offset="60%" stop-color="#FF3D68"/>
+        <stop offset="100%" stop-color="#D61C4E"/>
+      </radialGradient>
+      <radialGradient id="orangeGrad" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#FFD166"/>
+        <stop offset="55%" stop-color="#FF922B"/>
+        <stop offset="100%" stop-color="#E66414"/>
+      </radialGradient>
+      <linearGradient id="bananaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF07C"/>
+        <stop offset="55%" stop-color="#FFD43B"/>
+        <stop offset="100%" stop-color="#F0A500"/>
+      </linearGradient>
+      <radialGradient id="grapeGrad" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#D0A2FF"/>
+        <stop offset="60%" stop-color="#9B5DE5"/>
+        <stop offset="100%" stop-color="#6B2FB3"/>
+      </radialGradient>
+      <linearGradient id="carrotGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#FFA94D"/>
+        <stop offset="55%" stop-color="#FF7B29"/>
+        <stop offset="100%" stop-color="#E8590C"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- 绘本风动态背景 -->
+  <div class="storybook-bg" aria-hidden="true">
+    <div class="sky-sun">
+      <div class="sun-rays"></div>
+      <div class="sun-face">
+        <span class="sun-eye left"></span>
+        <span class="sun-eye right"></span>
+        <span class="sun-smile"></span>
+      </div>
+    </div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="hills">
+      <div class="hill hill-back"></div>
+      <div class="hill hill-mid"></div>
+      <div class="hill hill-front"></div>
+      <div class="meadow-flowers">
+        <span class="flower f1"></span>
+        <span class="flower f2"></span>
+        <span class="flower f3"></span>
+        <span class="flower f4"></span>
+        <span class="flower f5"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 庆祝粒子画布 -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- 应用主容器 -->
+  <div id="app" class="app-shell">
+    <!-- 顶部童趣状态栏 -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-home" class="toy-icon-btn btn-back hidden" title="回首页" aria-label="回到首页">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
+          </svg>
+        </button>
+
+        <button id="btn-stars" class="star-jar-btn" title="我的果园伙伴与贴纸" aria-label="查看星星和小伙伴">
+          <span class="star-icon">⭐</span>
+          <span id="star-count" class="star-count">0</span>
+          <span class="star-badge-hint">伙伴屋</span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <!-- 难度切换（5以内入门 / 10以内进阶） -->
+        <div class="difficulty-pill" role="group" aria-label="选择数字范围">
+          <button id="diff-5" class="diff-btn" data-max="5" title="5以内启蒙">
+            <span class="diff-emoji">🌸</span>
+            <span class="diff-text">5以内</span>
+          </button>
+          <button id="diff-10" class="diff-btn active" data-max="10" title="10以内挑战">
+            <span class="diff-emoji">☀️</span>
+            <span class="diff-text">10以内</span>
+          </button>
+        </div>
+
+        <!-- 十格盘视图切换（仅游戏页显示） -->
+        <button id="btn-tenframe" class="toy-pill-btn hidden" title="切换十格盘辅助视图" aria-label="切换十格盘">
+          <span class="grid-mini-icon" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span id="tenframe-label">十格盘</span>
+        </button>
+
+        <!-- 声音开关 -->
+        <button id="btn-sound" class="toy-icon-btn btn-sound" title="声音开关" aria-label="切换声音">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. 首页 ==================== -->
+    <main id="view-home" class="view view-home">
+      <section class="home-hero">
+        <div class="home-buddy-wrap" id="home-buddy" role="button" tabindex="0" title="点我打招呼">
+          <div class="speech-bubble home-bubble" id="home-speech">你好呀！点果子一起玩吧！</div>
+          <div id="home-buddy-art" class="home-buddy-art"></div>
+        </div>
+        <div class="title-signboard">
+          <div class="sign-nails"><span></span><span></span></div>
+          <h1 class="game-title">魔法果园算数屋</h1>
+          <p class="game-subtitle">点一点 · 数一数 · 开心学10以内加减</p>
+        </div>
+      </section>
+
+      <section class="mode-grid" aria-label="选择游戏模式">
+        <button class="mode-card mode-add" data-mode="add">
+          <div class="mode-visual">
+            <span class="mode-symbol plus">+</span>
+            <div class="mode-fruit-preview" id="preview-add"></div>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">摘果子 · 加法</span>
+            <span class="mode-desc">合在一起变多啦</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-sub" data-mode="sub">
+          <div class="mode-visual">
+            <span class="mode-symbol minus">−</span>
+            <div class="mode-fruit-preview" id="preview-sub"></div>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">吃果子 · 减法</span>
+            <span class="mode-desc">吃掉几个剩几个</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-mix" data-mode="mix">
+          <div class="mode-visual">
+            <span class="mode-symbol mix">±</span>
+            <div class="mode-fruit-preview" id="preview-mix"></div>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">彩虹挑战</span>
+            <span class="mode-desc">加法减法一起玩</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-explore" data-mode="explore">
+          <div class="mode-visual">
+            <span class="mode-symbol explore">1·2·3</span>
+            <div class="mode-fruit-preview" id="preview-explore"></div>
+          </div>
+          <div class="mode-info">
+            <span class="mode-name">数数乐园</span>
+            <span class="mode-desc">自由放果子认数字</span>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- ==================== 2. 闯关游戏页 ==================== -->
+    <main id="view-play" class="view view-play hidden">
+      <!-- 本轮星星进度小旗 -->
+      <div class="round-progress" aria-label="本轮进度">
+        <div class="progress-dots" id="progress-dots"></div>
+      </div>
+
+      <!-- 绘本木质故事舞台 -->
+      <section class="story-stage">
+        <!-- 左侧：小动物伙伴与语音/数数工具 -->
+        <aside class="buddy-corner">
+          <div class="speech-bubble play-bubble" id="play-speech">
+            数一数一共有几个呀？
+          </div>
+          <div id="play-buddy-art" class="play-buddy-art" role="button" tabindex="0" title="点点小伙伴"></div>
+          <div class="helper-actions">
+            <button id="btn-replay-voice" class="helper-btn btn-listen" title="再听一遍题目">
+              <span class="helper-icon">🔊</span>
+              <span>听题目</span>
+            </button>
+            <button id="btn-auto-count" class="helper-btn btn-count" title="带我一起数一数">
+              <span class="helper-icon">👆</span>
+              <span>帮我数</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- 右侧：水果互动展示区 -->
+        <div class="fruit-arena" id="fruit-arena">
+          <div class="arena-hint" id="arena-hint">✨ 点一点水果，可以一个一个数哦</div>
+          <div id="fruit-stage-content" class="fruit-stage-content"></div>
+        </div>
+      </section>
+
+      <!-- 彩色联动算式积木条 -->
+      <section class="equation-bar" id="equation-bar" aria-label="数学算式">
+        <button class="eq-block eq-num-a" id="eq-a" title="点我看第一组">3</button>
+        <span class="eq-op" id="eq-op">+</span>
+        <button class="eq-block eq-num-b" id="eq-b" title="点我看第二组">2</button>
+        <span class="eq-op eq-equals">=</span>
+        <div class="eq-block eq-answer" id="eq-answer">?</div>
+      </section>
+
+      <!-- 动手操作阶段：图形化小任务进度条（摘果子 / 喂小熊） -->
+      <section class="action-banner hidden" id="action-banner" aria-live="polite">
+        <span class="action-banner-text" id="action-banner-text">点一点树上的果子摘进篮子！</span>
+        <div class="action-slots" id="action-slots"></div>
+      </section>
+
+      <!-- 底部大号 3D 答题积木 -->
+      <section class="answer-tray" id="answer-tray" aria-label="选择答案"></section>
+    </main>
+
+    <!-- ==================== 3. 自由数数乐园（启蒙模式） ==================== -->
+    <main id="view-explore" class="view view-explore hidden">
+      <section class="explore-stage">
+        <div class="explore-header">
+          <div class="explore-buddy-mini" id="explore-buddy-art"></div>
+          <div class="explore-speech" id="explore-speech">
+            点大大的 <b>+</b> 放水果，点 <b>−</b> 吃水果！
+          </div>
+        </div>
+
+        <div class="explore-main">
+          <!-- 左：超大减号 -->
+          <button id="explore-minus" class="explore-ctrl-btn ctrl-minus" aria-label="减少一个水果">
+            <span>−</span>
+            <small>吃1个</small>
+          </button>
+
+          <!-- 中：大数字 + 十格盘果篮 -->
+          <div class="explore-center">
+            <div class="explore-big-num-wrap">
+              <span id="explore-number" class="explore-big-num">3</span>
+              <span id="explore-unit" class="explore-unit">个红苹果</span>
+            </div>
+            <div id="explore-tenframe" class="ten-frame explore-frame"></div>
+          </div>
+
+          <!-- 右：超大加号 -->
+          <button id="explore-plus" class="explore-ctrl-btn ctrl-plus" aria-label="增加一个水果">
+            <span>+</span>
+            <small>放1个</small>
+          </button>
+        </div>
+
+        <!-- 底部水果切换栏 -->
+        <div class="fruit-picker" id="explore-fruit-picker" aria-label="切换水果"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 我的伙伴与贴纸屋弹窗 ==================== -->
+  <div id="modal-collection" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collection-title">
+    <div class="modal-card collection-card">
+      <button id="btn-close-collection" class="modal-close-btn" aria-label="关闭">✕</button>
+      <h2 id="collection-title" class="modal-title">🌟 我的魔法果园</h2>
+      <p class="modal-sub">每答对 1 题得 1 颗星星，集满星星解锁新伙伴和贴纸！</p>
+
+      <h3 class="section-label">🐻 动物小伙伴（点击可切换陪伴）</h3>
+      <div id="buddy-collection-grid" class="collection-grid buddies-grid"></div>
+
+      <h3 class="section-label">🎀 果园贴纸墙</h3>
+      <div id="sticker-collection-grid" class="collection-grid stickers-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 解锁惊喜弹窗 ==================== -->
+  <div id="modal-unlock" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card unlock-card">
+      <div class="unlock-rays"></div>
+      <div class="unlock-badge" id="unlock-visual"></div>
+      <h2 class="unlock-title" id="unlock-title">解锁新伙伴啦！</h2>
+      <p class="unlock-desc" id="unlock-desc">小兔棉花来到你的果园啦！</p>
+      <button id="btn-unlock-ok" class="toy-cta-btn">太棒啦！继续玩</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
